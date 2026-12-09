@@ -1,0 +1,29 @@
+.liste-infos {
+    display: grid;
+    gap: var(--espace-2);
+    margin: 0;
+}
+
+.liste-infos > div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--espace-2);
+    padding-bottom: var(--espace-2);
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.liste-infos > div:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.liste-infos dt {
+    color: var(--couleur-texte-doux);
+    font-size: 0.875rem;
+}
+
+.liste-infos dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+}

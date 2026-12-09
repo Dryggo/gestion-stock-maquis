@@ -1,0 +1,124 @@
+/* Le fichier layout/menu.css
+    écrit mobile d'abord :
+    le style de base est celui du téléphone,
+    et on ajoute ensuite ce qui change sur grand écran.
+ */
+
+.menu {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--couleur-menu);
+}
+
+.menu-barre {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 var(--espace-2);
+}
+
+.menu-logo {
+    padding: var(--espace-2) 0;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.menu-case {
+    position: absolute;
+    opacity: 0;
+}
+
+.menu-bouton {
+    padding: var(--espace-1);
+    color: #fff;
+    font-size: 1.75rem;
+    cursor: pointer;
+}
+
+.menu-case:focus-visible ~ .menu-barre .menu-bouton {
+    outline: 2px solid #fff;
+}
+
+.menu-liens {
+    display: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu-case:checked ~ .menu-liens {
+    display: block;
+}
+
+.menu-liens a {
+    display: block;
+    padding: 14px var(--espace-2);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    text-decoration: none;
+}
+
+.menu-liens a:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.menu-liens a.actif {
+    background: var(--couleur-accent);
+}
+.menu-liens form {
+    margin: 0;
+}
+
+.menu-liens button {
+    display: block;
+    width: 100%;
+    padding: 14px var(--espace-2);
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background: transparent;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+}
+
+.menu-liens button:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 768px) {
+    .menu {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 var(--espace-3);
+    }
+
+    .menu-barre {
+        padding: 0;
+    }
+
+    .menu-bouton {
+        display: none;
+    }
+
+    .menu-liens,
+    .menu-case:checked ~ .menu-liens {
+        display: flex;
+        gap: var(--espace-1);
+    }
+
+    .menu-liens a {
+        padding: 8px 12px;
+        border-top: none;
+        border-radius: var(--rayon);
+    }
+
+    .menu-liens button {
+        width: auto;
+        padding: 8px 12px;
+        border-top: none;
+        border-radius: var(--rayon);
+    }
+}

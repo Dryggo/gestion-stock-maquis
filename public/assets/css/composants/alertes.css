@@ -1,0 +1,20 @@
+.alerte {
+    margin-bottom: var(--espace-2);
+    padding: 12px 16px;
+    border: 1px solid var(--couleur-bordure);
+    border-left-width: 4px;
+    border-radius: var(--rayon);
+    background: var(--couleur-surface);
+}
+
+.alerte-succes {
+    border-left-color: var(--couleur-succes);
+}
+
+.alerte-erreur {
+    border-left-color: var(--couleur-danger);
+}
+
+.alerte-info {
+    border-left-color: var(--couleur-info);
+}

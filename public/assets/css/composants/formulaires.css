@@ -1,0 +1,58 @@
+.formulaire {
+    display: grid;
+    gap: var(--espace-2);
+    max-width: 600px;
+    padding: var(--espace-3);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    background: var(--couleur-surface);
+}
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.champ label {
+    font-weight: 600;
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    background: #fff;
+    color: var(--couleur-texte);
+}
+
+.champ textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.champ input:focus-visible,
+.champ select:focus-visible,
+.champ textarea:focus-visible {
+    outline: 3px solid var(--couleur-accent);
+    outline-offset: 1px;
+}
+
+.champ .invalide {
+    border-color: var(--couleur-danger);
+}
+
+.erreur {
+    color: var(--couleur-danger);
+    font-size: 0.875rem;
+}
+
+.formulaire-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-1);
+}

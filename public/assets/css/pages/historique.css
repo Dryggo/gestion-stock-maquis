@@ -1,0 +1,11 @@
+.filtres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: var(--espace-2);
+    align-items: end;
+    margin-bottom: var(--espace-3);
+    padding: var(--espace-2);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    background: var(--couleur-surface);
+}

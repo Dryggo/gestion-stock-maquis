@@ -1,0 +1,28 @@
+:root {
+    /* Fonds et bordures */
+    --couleur-fond: #f5efe6;
+    --couleur-surface: #ffffff;
+    --couleur-bordure: #e0d6c8;
+
+    /* Textes */
+    --couleur-texte: #2b2118;
+    --couleur-texte-doux: #6b5d50;
+
+    /* Marque */
+    --couleur-menu: #2e2119;
+    --couleur-accent: #b4532a;
+    --couleur-accent-fonce: #933f1c;
+
+    /* États du stock */
+    --couleur-succes: #2f6b4f;
+    --couleur-alerte: #c98a0b;
+    --couleur-danger: #b3261e;
+    --couleur-danger-fonce: #8f1e18;
+    --couleur-info: #3e5c76;
+
+    /* Formes et espaces */
+    --rayon: 8px;
+    --espace-1: 8px;
+    --espace-2: 16px;
+    --espace-3: 24px;
+}

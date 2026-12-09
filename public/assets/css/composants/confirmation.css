@@ -1,0 +1,26 @@
+.confirmation {
+    width: calc(100% - 2 * var(--espace-2));
+    max-width: 400px;
+    padding: var(--espace-3);
+    border: 0;
+    border-radius: var(--rayon);
+    background: var(--couleur-surface);
+    color: var(--couleur-texte);
+    white-space: normal;
+}
+
+.confirmation::backdrop {
+    background: rgba(43, 33, 24, 0.5);
+}
+
+.confirmation-titre {
+    margin: 0 0 var(--espace-1);
+    font-size: 1.15rem;
+}
+
+.confirmation-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--espace-1);
+    margin-top: var(--espace-3);
+}

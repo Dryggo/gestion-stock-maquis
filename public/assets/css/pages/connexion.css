@@ -1,0 +1,11 @@
+.page-connexion {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: var(--espace-2);
+}
+
+.connexion-boite {
+    width: 100%;
+    max-width: 400px;
+}

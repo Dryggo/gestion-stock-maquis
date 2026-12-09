@@ -1,0 +1,15 @@
+.dashboard-grille {
+    display: grid;
+    gap: var(--espace-3);
+}
+
+.dashboard-grille > * {
+    min-width: 0;
+}
+
+@media (min-width: 900px) {
+    .dashboard-grille {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
