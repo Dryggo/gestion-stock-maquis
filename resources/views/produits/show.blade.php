@@ -13,33 +13,33 @@
 
         <div>
             <div class="fiche-titre">
-                <h1>{{ $produit['nom'] }}</h1>
-                @if ($produit['stock'] <= 0)
+                <h1>{{ $produit->nom }}</h1>
+                @if ($produit->stock <= 0)
                     <span class="badge badge-rupture">Rupture</span>
-                @elseif ($produit['stock'] <= $produit['seuil_alerte'])
+                @elseif ($produit->stock <= $produit->seuil_alerte)
                     <span class="badge badge-bas">Stock bas</span>
                 @else
                     <span class="badge badge-ok">OK</span>
                 @endif
             </div>
 
-            @if ($produit['description'])
-                <p>{{ $produit['description'] }}</p>
+            @if ($produit->description)
+                <p>{{ $produit->description }}</p>
             @endif
 
             {{-- @if (in_array(auth()->user()->role, ['gerant', 'admin'])) --}}
             <div class="actions-rapides">
                 <a href="{{-- {{ route('produits.edit', $produit) }} --}}" class="btn btn-secondaire">Modifier</a>
-                <button type="button" class="btn btn-danger" popovertarget="suppr-{{ $produit['id'] }}">Supprimer</button>
+                <button type="button" class="btn btn-danger" popovertarget="suppr-{{ $produit->id }}">Supprimer</button>
             </div>
 
-            <div id="suppr-{{ $produit['id'] }}" class="confirmation" popover>
+            <div id="suppr-{{ $produit->id }}" class="confirmation" popover>
                 <h2 class="confirmation-titre">Supprimer ce produit ?</h2>
-                <p>« {{ $produit['nom'] }} » sera supprimé définitivement.</p>
+                <p>« {{ $produit->nom }} » sera supprimé définitivement.</p>
                 <form action="{{-- {{ route('produits.destroy', $produit) }} --}}" method="POST" class="confirmation-actions">
                     @csrf
                     @method('DELETE')
-                    <button type="button" class="btn btn-secondaire" popovertarget="suppr-{{ $produit['id'] }}"
+                    <button type="button" class="btn btn-secondaire" popovertarget="suppr-{{ $produit->id }}"
                         popovertargetaction="hide">Annuler</button>
                     <button type="submit" class="btn btn-danger">Supprimer</button>
                 </form>
@@ -51,18 +51,18 @@
     <div class="fiche-grille">
         <section class="carte">
             <h2>Stock</h2>
-            <p class="stock-quantite">{{ $produit['stock'] }}</p>
+            <p class="stock-quantite">{{ $produit->stock }}</p>
 
             <dl class="liste-infos">
                 <div>
                     <dt>Seuil d'alerte</dt>
-                    <dd>{{ $produit['seuil_alerte'] }}</dd>
+                    <dd>{{ $produit->seuil_alerte }}</dd>
                 </div>
             </dl>
 
             <div class="actions-rapides">
-                <a href="{{-- {{ route('mouvements.create', ['produit' => $produit['id'], 'type' => 'entree']) }} --}}" class="btn">Entrée de stock</a>
-                <a href="{{-- {{  route('mouvements.create', ['produit' => $produit['id'], 'type' => 'sortie']) }} --}}" class="btn btn-secondaire">Sortie de stock</a>
+                <a href="{{-- {{ route('mouvements.create', ['produit' => $produit->id, 'type' => 'entree']) }} --}}" class="btn">Entrée de stock</a>
+                <a href="{{-- {{  route('mouvements.create', ['produit' => $produit->id, 'type' => 'sortie']) }} --}}" class="btn btn-secondaire">Sortie de stock</a>
             </div>
         </section>
 
@@ -71,11 +71,11 @@
             <dl class="liste-infos">
                 <div>
                     <dt>Catégorie</dt>
-                    <dd>{{ $produit['categorie_id'] }}</dd>
+                    <dd>{{ $produit->categorie->nom }}</dd>
                 </div>
                 <div>
                     <dt>Prix</dt>
-                    <dd>{{ number_format($produit['prix'], 0, ',', ' ') }} FCFA</dd>
+                    <dd>{{ number_format($produit->prix, 0, ',', ' ') }} FCFA</dd>
                 </div>
             </dl>
         </section>

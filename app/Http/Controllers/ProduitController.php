@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Produit;
 use Illuminate\Http\Request;
 
 class ProduitController extends Controller
@@ -33,7 +34,8 @@ class ProduitController extends Controller
     public function index()
     {
         //recupérer tous les produits
-        $produits = $this->tousLesProduits();
+        // $produits = $this->tousLesProduits();
+        $produits = Produit::with('categorie')->orderBy('nom')->get();
 
         return view('produits.index', compact('produits'));
     }
@@ -57,14 +59,10 @@ class ProduitController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Produit $produit)
     {
         //pour avoir les détails d'un produit, on peut utiliser la méthode tousLesProduits() pour récupérer tous les produits et ensuite filtrer celui qui correspond à l'ID fourni. Voici un exemple de code pour la méthode show :
 
-        $produit = collect($this->tousLesProduits())->firstWhere('id', $id);
-        if (!$produit) {
-            abort(404, 'Produit non trouvé');
-        }
         return view('produits.show', compact('produit'));
     }
 
