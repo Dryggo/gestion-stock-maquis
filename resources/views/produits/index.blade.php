@@ -19,23 +19,23 @@
             <tbody>
                 @forelse ($produits as $produit)
                     <tr>
-                        <td>{{ $produit['nom'] }}</td>
-                        <td>{{ $produit['categorie_id'] }}</td>
-                        <td class="nombre">{{ $produit['prix'] }} FCFA</td>
-                        <td class="nombre">{{ $produit['stock'] }}</td>
+                        <td>{{ $produit->nom }}</td>
+                        <td>{{ $produit->categorie->nom }}</td>
+                        <td class="nombre">{{ $produit->prix }} FCFA</td>
+                        <td class="nombre">{{ $produit->stock }}</td>
                         <td>
-                            @if ($produit['stock'] <= 0)
+                            @if ($produit->stock <= 0)
                                 <span class="badge badge-rupture">Rupture</span>
-                            @elseif ($produit['stock'] <= $produit['seuil_alerte'])
+                            @elseif ($produit->stock <= $produit['seuil_alerte'])
                                 <span class="badge badge-bas">Stock bas</span>
                             @else
                                 <span class="badge badge-ok">OK</span>
                             @endif
                         </td>
-                        <td class="nombre">{{ $produit['seuil_alerte'] }}</td>
+                        <td class="nombre">{{ $produit->seuil_alerte }}</td>
                         <td>
                             <div class="tableau-actions">
-                                <a href="{{ route('produits.show', $produit['id']) }}"
+                                <a href="{{ route('produits.show', $produit) }}"
                                     class="btn btn-secondaire btn-petit">Détails</a>
                                 <a href="#" class="btn btn-secondaire btn-petit">Modifier</a>
                                 <button type="button" class="btn btn-danger btn-petit"
