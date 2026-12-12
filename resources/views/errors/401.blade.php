@@ -1,0 +1,6 @@
+@extends('errors.layout')
+@section('code', '401')
+@section('titre', 'Connexion requise')
+@section('message', 'Vous devez vous connecter pour accéder à cette page.')
+@section('lien', route('login'))
+@section('lien-texte', 'Se connecter')
