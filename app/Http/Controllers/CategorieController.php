@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\CategorieRequest;
+
 use App\Models\Categorie;
 use Illuminate\Http\Request;
 
@@ -13,6 +14,9 @@ class CategorieController extends Controller
      */
     public function index()
     {
+        if (! in_array(auth()->user()->role, ['gerant', 'admin'])) {
+            abort(403);
+        }
         $categories = Categorie::orderBy('nom')->get();
         return view('categories.index', compact('categories'));
     }
