@@ -1,4 +1,5 @@
 @extends('layouts.menu')
+@section('titre', 'Catégories')
 
 @section('contenu')
     <h1>Liste des catégories</h1>
@@ -15,18 +16,20 @@
             <tbody>
                 @forelse ($categories as $categorie)
                     <tr>
-                        <td>{{ $categorie->id }}</td>
+                        <td>{{ $loop->iteration }} </td>
                         <td>{{ $categorie->nom }}</td>
                         <td>
                             <div class="tableau-actions">
-                                <a href="{{--   {{   route('categories.edit', $categorie)   }} --}}" class="btn btn-secondaire btn-petit">Modifier</a>
+                                <a href="{{ route('categories.edit', $categorie) }}"
+                                    class="btn btn-secondaire btn-petit">Modifier</a>
                                 <button type="button" class="btn btn-danger btn-petit"
                                     popovertarget="suppr-{{ $categorie->id }}">Supprimer</button>
 
                                 <div id="suppr-{{ $categorie->id }}" class="confirmation" popover>
                                     <h2 class="confirmation-titre">Supprimer cette catégorie ?</h2>
                                     <p>« {{ $categorie->nom }} » sera supprimée définitivement.</p>
-                                    <form action="{{--   {{   route('categories.destroy', $categorie)   }} --}}" method="POST" class="confirmation-actions">
+                                    <form action="{{ route('categories.destroy', $categorie) }}" method="POST"
+                                        class="confirmation-actions">
                                         @csrf
                                         @method('DELETE')
                                         <button type="button" class="btn btn-secondaire"

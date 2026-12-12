@@ -4,8 +4,8 @@
     <h2 class="feuille-titre">Actions rapides</h2>
     <ul class="feuille-liste">
         {{-- @if (in_array(auth()->user()->role, ['gerant', 'admin'])) --}}
-        <li><a href="#">Ajouter un produit</a></li>
-        <li><a href="#">Ajouter une catégorie</a></li>
+        <li><a href="{{ route('produits.create') }}">Ajouter un produit</a></li>
+        <li><a href="{{ route('categories.create') }}">Ajouter une catégorie</a></li>
         {{-- @endif --}}
         <li><a href="#">Faire une vente</a></li>
     </ul>
