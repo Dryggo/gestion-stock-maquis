@@ -2,22 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CategorieRequest;
 use App\Models\Categorie;
 use Illuminate\Http\Request;
 
 class CategorieController extends Controller
 {
-    private function toutesLesCategories(): array
-    {
-        return [
-            ['id' => 1, 'nom' => 'Bières'],
-            ['id' => 2, 'nom' => 'Boissons sans alcool'],
-            ['id' => 3, 'nom' => 'Grillades'],
-            ['id' => 4, 'nom' => 'Plats'],
-            ['id' => 5, 'nom' => 'Accompagnements'],
-            ['id' => 6, 'nom' => 'Snacks'],
-        ];
-    }
     /**
      * Display a listing of the resource.
      */
@@ -32,52 +22,55 @@ class CategorieController extends Controller
      */
     public function create()
     {
-        //
+        return view('categories.create');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(CategorieRequest $request)
     {
-        //
+        Categorie::create($request->validated());
+
+        return redirect()->route('categories.index')->with('succes', 'Catégorie ajoutée avec succès.');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Categorie $categorie)
     {
-        //pour avoir les détails d'une catégorie, on peut utiliser la méthode toutesLesCategories() pour récupérer toutes les catégories et ensuite filtrer celle qui correspond à l'ID fourni. Voici un exemple de code pour la méthode show :
-        $categories = $this->toutesLesCategories();
-        $categorie = collect($categories)->firstWhere('id', $id);
-        if (!$categorie) {
-            abort(404, 'Catégorie non trouvée');
-        }
         return view('categories.show', compact('categorie'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Categorie $categorie)
     {
-        //
+        return view('categories.edit', compact('categorie'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(CategorieRequest $request, Categorie $categorie)
     {
-        //
+        $categorie->update($request->validated());
+
+        return redirect()->route('categories.index')->with('succes', 'Catégorie modifiée avec succès.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Categorie $categorie)
     {
-        //
+        if ($categorie->produits()->exists()) {
+            return back()->with('erreur', 'Impossible de supprimer une catégorie qui contient des produits.');
+        }
+        $categorie->delete();
+
+        return redirect()->route('categories.index')->with('succes', 'Catégorie supprimée avec succès.');
     }
 }

@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ProduitRequest;
 use App\Models\Produit;
+use App\Models\Categorie;
 use Illuminate\Http\Request;
 
 class ProduitController extends Controller
@@ -45,15 +47,19 @@ class ProduitController extends Controller
      */
     public function create()
     {
-        //
+        //recuperation des categories
+        $categories = Categorie::orderBy('nom')->get();
+        return view('produits.create', compact('categories'));
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(ProduitRequest  $request)
     {
-        //
+        Produit::create($request->validated());
+
+        return redirect()->route('produits.index')->with('succes', 'Produit ajouté avec succès.');
     }
 
     /**
@@ -69,24 +75,27 @@ class ProduitController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Produit $produit)
     {
-        //
+        $categories = Categorie::orderBy('nom')->get();
+        return view('produits.edit', compact('produit', 'categories'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(ProduitRequest $request, Produit $produit)
     {
-        //
+        $produit->update($request->validated());
+        return redirect()->route('produits.index')->with('succes', 'Produit modifié avec succès.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Produit $produit)
     {
-        //
+        $produit->delete();
+        return redirect()->route('produits.index')->with('succes', 'Produit supprimé avec succès.');
     }
 }
