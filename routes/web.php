@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProduitController;
 use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\ConnexionController;
+use App\Http\Controllers\MouvementController;
 
 Route::get('/', function () {
     return view('accueil');
@@ -25,6 +26,8 @@ Route::middleware('auth')->group(function () {
 
         Route::resource('categories', CategorieController::class)->parameters(['categories' => 'categorie']);
     });
+
+    Route::resource('mouvements', MouvementController::class)->only(['store', 'index', 'create']);
 
     Route::post('/deconnexion', [ConnexionController::class, 'deconnecter'])->name('deconnexion');
 });

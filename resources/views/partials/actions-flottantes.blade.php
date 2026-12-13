@@ -7,6 +7,7 @@
             <li><a href="{{ route('produits.create') }}">Ajouter un produit</a></li>
             <li><a href="{{ route('categories.create') }}">Ajouter une catégorie</a></li>
         @endif
-        <li><a href="#">Faire une vente</a></li>
+        <li><a href="{{ route('mouvements.create', ['type' => 'sortie']) }}">Faire une vente</a></li>
+        <li><a href="{{ route('mouvements.create', ['type' => 'entree']) }}">Faire un approvisionnement</a></li>
     </ul>
 </div>
