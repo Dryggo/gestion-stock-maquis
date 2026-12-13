@@ -68,6 +68,7 @@
     <script src="{{ asset('assets/vendor/tom-select/tom-select.complete.min.js') }}"></script>
     <script>
         new TomSelect('#produit_id', {
+            plugins: ['dropdown_input'],
             placeholder: 'Rechercher un produit…',
             maxOptions: null,
         });

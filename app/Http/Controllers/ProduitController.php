@@ -17,7 +17,7 @@ class ProduitController extends Controller
     {
         //recupérer tous les produits
         // $produits = $this->tousLesProduits();
-        $produits = Produit::with('categorie')->orderBy('nom')->get();
+        $produits = Produit::with('categorie')->orderBy('nom')->paginate(8);
 
         return view('produits.index', compact('produits'));
     }
@@ -48,8 +48,8 @@ class ProduitController extends Controller
     public function show(Produit $produit)
     {
         //pour avoir les détails d'un produit, on peut utiliser la méthode tousLesProduits() pour récupérer tous les produits et ensuite filtrer celui qui correspond à l'ID fourni. Voici un exemple de code pour la méthode show :
-
-        return view('produits.show', compact('produit'));
+        $mouvements = $produit->mouvements()->with('user')->latest()->paginate(10);
+        return view('produits.show', compact('produit', 'mouvements'));
     }
 
     /**

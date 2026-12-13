@@ -19,6 +19,6 @@ class Produit extends Model
     // la methode pour recuperer les mouvements d'une classe
     public function mouvements(): HasMany
     {
-        return $this->hasMany(MouvementModel::class);
+        return $this->hasMany(Mouvement::class);
     }
 }
