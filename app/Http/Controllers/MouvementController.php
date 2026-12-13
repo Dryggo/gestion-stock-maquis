@@ -30,7 +30,7 @@ class MouvementController extends Controller
             ->when($request->filled('du'), fn($q) => $q->whereDate('created_at', '>=', $request->du)) //whereDate('created_at', '>=', ...) : compare uniquement la date, sans l'heure.
             ->when($request->filled('au'), fn($q) => $q->whereDate('created_at', '<=', $request->au))
             ->latest()
-            ->paginate(1)
+            ->paginate(15)
             ->withQueryString();
 
         $produits = Produit::orderBy('nom')->get(['id', 'nom']);

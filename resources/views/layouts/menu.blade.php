@@ -31,12 +31,12 @@
 
         <ul class="menu-liens">
             @auth
-                {{-- @if (in_array(auth()->user()->role, ['gerant', 'admin']))
-                <li>
-                    <a href="{{ route('dashboard') }}"
-                        class="{{ request()->routeIs('dashboard') ? 'actif' : '' }}">Tableau de bord</a>
-                </li>
-                @endif --}}
+                @if (in_array(auth()->user()->role, ['gerant', 'admin']))
+                    <li>
+                        <a href="{{ route('dashboard') }}"
+                            class="{{ request()->routeIs('dashboard') ? 'actif' : '' }}">Tableau de bord</a>
+                    </li>
+                @endif
 
                 <li>
                     <a href="{{ route('produits.index') }}"
