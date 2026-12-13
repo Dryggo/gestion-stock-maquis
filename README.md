@@ -7,7 +7,7 @@ Projet réalisé dans le cadre de mon apprentissage personnel du Mois 3 — Lara
 ## Page d'accueil
 
 La page d'accueil présente l'application et permet de se connecter ou d'essayer la démo.
-![Page d'accueil](docs/screenshots/accueil.png)
+![Page d'accueil](docs/accueil.png)
 
 ## Tableau de bord
 
@@ -221,4 +221,4 @@ Le CSS suit quatre couches, de la plus générale à la plus précise, avec des 
 
 ## Auteur
 
-KOUAME KOUAKOU RODRIGUE (Dryggo) · BTS Informatique, Développeur d'Applications · ESETEC
+KOUAME KOUAKOU RODRIGUE (Dryggo) · Développeur d'Applications
