@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Http\Requests\UserRequest;
 use App\Models\User;
@@ -56,7 +57,7 @@ class UserController extends Controller
             unset($donnees['password']);
         }
 
-        if ($user->is(auth()->user())) {
+        if ($user->is(Auth::user())) {
             unset($donnees['role']);
         }
 
@@ -71,7 +72,7 @@ class UserController extends Controller
      */
     public function destroy(User $user)
     {
-        if ($user->is(auth()->user())) {
+        if ($user->is(Auth::user())) {
             return back()->with('erreur', 'Tu ne peux pas supprimer ton propre compte.');
         }
 

@@ -1,0 +1,61 @@
+.entete-public {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--espace-1) var(--espace-2);
+    background: var(--couleur-menu);
+}
+
+.entete-public-logo {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.accueil-hero {
+    max-width: 640px;
+    margin-block: var(--espace-3);
+}
+
+.accueil-hero h1 {
+    font-size: 2.25rem;
+}
+
+.accueil-hero p {
+    color: var(--couleur-texte-doux);
+    font-size: 1.125rem;
+}
+
+.accueil-actions {
+    margin-top: var(--espace-3);
+}
+
+.accueil-section {
+    margin-top: var(--espace-3);
+}
+
+.etapes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--espace-2);
+    margin-bottom: var(--espace-3);
+}
+
+.etapes h3 {
+    margin-bottom: var(--espace-1);
+}
+
+.etapes p:last-child {
+    margin-bottom: 0;
+}
+
+.etape-numero {
+    margin: 0 0 var(--espace-1);
+    color: var(--couleur-accent);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+}

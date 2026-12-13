@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Auth;
 
 class MouvementController extends Controller
 {
@@ -49,7 +50,7 @@ class MouvementController extends Controller
 
             Mouvement::create([
                 ...$request->validated(),
-                'user_id' => auth()->id(),
+                'user_id' => Auth::id(),
             ]);
             if ($request->type === 'entree') {
                 $produit->increment('stock', $request->quantite);

@@ -6,6 +6,7 @@ use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use App\Models\Produit;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class MouvementRequest extends FormRequest
 {
@@ -37,7 +38,7 @@ class MouvementRequest extends FormRequest
     }
 
     // withValidator($validator) : une méthode que Laravel appelle pour ajouter des vérifications.
-    public function withValidator($validator): void
+    public function withValidator(Validator $validator): void
     {
         // $validator->after(function ...) : le code s'exécute après les règles ordinaires.
         $validator->after(function ($validator) {

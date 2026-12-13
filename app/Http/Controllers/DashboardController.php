@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Mouvement;
 use App\Models\Produit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
@@ -14,7 +15,7 @@ class DashboardController extends Controller
     public function __invoke(Request $request)
     {
         //on verifie que l'utilisateur a acces a la page
-        abort_unless(in_array(auth()->user()->role, ['gerant', 'admin']), 403);
+        abort_unless(in_array(Auth::user()->role, ['gerant', 'admin']), 403);
 
         $totalProduits = Produit::count();
         $enRupture = Produit::where('stock', '<=', 0)->count();

@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\CategorieRequest;
 
 use App\Models\Categorie;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class CategorieController extends Controller
 {
@@ -14,7 +14,7 @@ class CategorieController extends Controller
      */
     public function index()
     {
-        if (! in_array(auth()->user()->role, ['gerant', 'admin'])) {
+        if (! in_array(Auth::user()->role, ['gerant', 'admin'])) {
             abort(403);
         }
         $categories = Categorie::orderBy('nom')->paginate(10);

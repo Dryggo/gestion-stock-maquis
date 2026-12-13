@@ -16,21 +16,21 @@ class UserSeeder extends Seeder
         User::create([
             'name' => 'Administrateur',
             'email' => 'admin@maquis.test',
-            'password' => 'password',
+            'password' => config('demo.actif') ? \Illuminate\Support\Str::random(40) : 'password',
             'role' => 'admin',
         ]);
 
         User::create([
             'name' => 'Gérant',
             'email' => 'gerant@maquis.test',
-            'password' => 'password',
+            'password' => config('demo.actif') ? \Illuminate\Support\Str::random(40) : 'password',
             'role' => 'gerant',
         ]);
 
         User::create([
             'name' => 'Employé',
             'email' => 'employe@maquis.test',
-            'password' => 'password',
+            'password' => config('demo.actif') ? \Illuminate\Support\Str::random(40) : 'password',
             'role' => 'employe',
         ]);
     }

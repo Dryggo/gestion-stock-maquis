@@ -83,6 +83,13 @@
             @endguest
         </ul>
     </nav>
+
+    @if (config('demo.actif'))
+        <div class="bandeau-demo" role="note">
+            Mode démonstration. Désactivé : {{ mb_strtolower(implode(', ', config('demo.actions_bloquees'))) }}.
+        </div>
+    @endif
+
     <main class="contenu">
         @if (session('succes'))
             <div class="alerte alerte-succes" role="status">{{ session('succes') }}</div>
