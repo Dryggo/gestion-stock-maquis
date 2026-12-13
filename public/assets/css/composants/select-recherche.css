@@ -1,0 +1,28 @@
+.ts-control {
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    background: #fff;
+    box-shadow: none;
+}
+
+.ts-wrapper.focus .ts-control {
+    outline: 3px solid var(--couleur-accent);
+    outline-offset: 1px;
+}
+
+.ts-wrapper.invalide .ts-control {
+    border-color: var(--couleur-danger);
+}
+
+.ts-dropdown {
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    color: var(--couleur-texte);
+}
+
+.ts-dropdown .active {
+    background: var(--couleur-fond);
+    color: var(--couleur-texte);
+}

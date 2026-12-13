@@ -56,3 +56,13 @@
     flex-wrap: wrap;
     gap: var(--espace-1);
 }
+
+.formulaire-modale {
+    display: grid;
+    gap: var(--espace-2);
+    margin-top: var(--espace-2);
+}
+
+.formulaire-modale .confirmation-actions {
+    margin-top: 0;
+}

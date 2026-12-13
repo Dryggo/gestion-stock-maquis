@@ -59,10 +59,9 @@
                     <dd>{{ $produit->seuil_alerte }}</dd>
                 </div>
             </dl>
-
             <div class="actions-rapides">
-                <a href="{{-- {{ route('mouvements.create', ['produit' => $produit->id, 'type' => 'entree']) }} --}}" class="btn">Entrée de stock</a>
-                <a href="{{-- {{  route('mouvements.create', ['produit' => $produit->id, 'type' => 'sortie']) }} --}}" class="btn btn-secondaire">Sortie de stock</a>
+                <button type="button" class="btn" popovertarget="mvt-entree">Entrée de stock</button>
+                <button type="button" class="btn btn-secondaire" popovertarget="mvt-sortie">Sortie de stock</button>
             </div>
         </section>
 
@@ -123,6 +122,14 @@
 
         {{ $mouvements->links() }}
     </section> --}}
+
+    @include('mouvements._modale', ['type' => 'entree'])
+    @include('mouvements._modale', ['type' => 'sortie'])
+    @if ($errors->any() && in_array(old('type'), ['entree', 'sortie']))
+        <script>
+            document.getElementById('mvt-{{ old('type') }}').showPopover();
+        </script>
+    @endif
 @endsection
 
 @push('styles')

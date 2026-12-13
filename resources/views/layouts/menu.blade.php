@@ -96,6 +96,8 @@
     @auth
         @include('partials.actions-flottantes')
     @endauth
+
+    @stack('scripts')
 </body>
 
 </html>
