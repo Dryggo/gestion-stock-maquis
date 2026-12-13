@@ -9,19 +9,26 @@ use Illuminate\Http\Request;
 
 class ProduitController extends Controller
 {
-
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request)
     {
-        //recupérer tous les produits
-        // $produits = $this->tousLesProduits();
-        $produits = Produit::with('categorie')->orderBy('nom')->paginate(8);
+        $produits = Produit::with('categorie')
+            ->when($request->filled('q'), function ($requete) use ($request) {
+                $texte = '%' . $request->q . '%';
 
-        return view('produits.index', compact('produits'));
+                $requete->where(function ($groupe) use ($texte) {
+                    $groupe->where('nom', 'like', $texte)
+                        ->orWhere('description', 'like', $texte)
+                        ->orWhereHas('categorie', fn($c) => $c->where('nom', 'like', $texte));
+                });
+            })
+            ->when($request->filled('categorie_id'), fn($requete) => $requete->where('categorie_id', $request->categorie_id))
+            ->orderBy('nom')
+            ->get();
+
+        $categories = Categorie::orderBy('nom')->get(['id', 'nom']);
+
+        return view('produits.index', compact('produits', 'categories'));
     }
-
     /**
      * Show the form for creating a new resource.
      */
@@ -75,7 +82,12 @@ class ProduitController extends Controller
      */
     public function destroy(Produit $produit)
     {
+        if ($produit->mouvements()->exists()) {
+            return back()->with('erreur', 'Impossible de supprimer un produit qui a un historique de mouvements.');
+        }
+
         $produit->delete();
+
         return redirect()->route('produits.index')->with('succes', 'Produit supprimé avec succès.');
     }
 }

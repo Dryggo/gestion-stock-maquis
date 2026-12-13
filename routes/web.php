@@ -6,6 +6,7 @@ use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\ConnexionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MouvementController;
+use App\Http\Controllers\UserController;
 
 Route::get('/', function () {
     return in_array(auth()->user()->role, ['gerant', 'admin'])
@@ -20,6 +21,11 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
+    // seul l'admin a acces
+    Route::middleware('role:admin')->group(function () {
+        Route::resource('users', UserController::class)->except(['show']);
+    });
+
     // Réservé au gérant et à l'administrateur (déclaré AVANT les routes produits publiques)
     Route::middleware('role:admin,gerant')->group(function () {
         Route::resource('produits', ProduitController::class)->except(['index', 'show']);
