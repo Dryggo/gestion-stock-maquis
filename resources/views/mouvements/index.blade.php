@@ -53,8 +53,6 @@
 
 @endsection
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/css/pages/historique.css') }}">
-
     <link rel="stylesheet" href="{{ asset('assets/vendor/tom-select/tom-select.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/composants/select-recherche.css') }}">
 @endpush
@@ -65,8 +63,6 @@
         new TomSelect('#produit_id', {
             plugins: ['dropdown_input'],
             allowEmptyOption: true,
-            // placeholder: 'Rechercher un produit…',
-
             maxOptions: null,
         });
     </script>

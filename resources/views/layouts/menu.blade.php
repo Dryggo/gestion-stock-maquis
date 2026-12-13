@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/composants/actions-flottantes.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/composants/confirmation.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/composants/liste-infos.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/composants/filtres.css') }}">
     @stack('styles')
 </head>
 
@@ -59,12 +60,12 @@
                     </li>
                 @endif
 
-                {{-- @if (auth()->user()->estAdmin())
-                <li>
-                    <a href="{{ route('users.index') }}"
-                        class="{{ request()->routeIs('users.*') ? 'actif' : '' }}">Utilisateurs</a>
-                </li>
-              @endif --}}
+                @if (auth()->user()->estAdmin())
+                    <li>
+                        <a href="{{ route('users.index') }}"
+                            class="{{ request()->routeIs('users.*') ? 'actif' : '' }}">Utilisateurs</a>
+                    </li>
+                @endif
 
 
 

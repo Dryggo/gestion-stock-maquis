@@ -9,5 +9,9 @@
         @endif
         <li><a href="{{ route('mouvements.create', ['type' => 'sortie']) }}">Faire une vente</a></li>
         <li><a href="{{ route('mouvements.create', ['type' => 'entree']) }}">Faire un approvisionnement</a></li>
+        @if (auth()->user()->estAdmin())
+            <li><a href="{{ route('users.create') }}">Ajouter un nouvel utilisateur</a></li>
+        @endif
+
     </ul>
 </div>
