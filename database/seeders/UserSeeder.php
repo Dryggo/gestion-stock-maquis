@@ -16,21 +16,21 @@ class UserSeeder extends Seeder
         User::create([
             'name' => 'Administrateur',
             'email' => 'admin@maquis.test',
-            'password' => 'admin1234',
+            'password' => 'password',
             'role' => 'admin',
         ]);
 
         User::create([
             'name' => 'Gérant',
             'email' => 'gerant@maquis.test',
-            'password' => 'gerant1234',
+            'password' => 'password',
             'role' => 'gerant',
         ]);
 
         User::create([
             'name' => 'Employé',
             'email' => 'employe@maquis.test',
-            'password' => 'employe1234',
+            'password' => 'password',
             'role' => 'employe',
         ]);
     }

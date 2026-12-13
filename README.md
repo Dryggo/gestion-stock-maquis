@@ -1,58 +1,165 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Stock Maquis
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Application web de gestion de stock pour un maquis (restaurant-bar ivoirien). Elle remplace le cahier papier : chaque entrée et chaque sortie de marchandise est enregistrée, le stock de chaque produit est connu à tout moment, une alerte signale les produits à racheter, et l'historique complet des mouvements reste consultable.
 
-## About Laravel
+Projet réalisé dans le cadre de mon apprentissage personneldu mois 3, décembre 2026.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+![Tableau de bord](docs/capture-tableau-de-bord.png)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fonctionnalités
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Authentification** : connexion, déconnexion, trois rôles (employé, gérant, administrateur).
+- **Catégories et produits** : création, modification, suppression, avec validation des données.
+- **Mouvements de stock** : enregistrement des entrées et des sorties, avec motif facultatif. Le stock ne change que par un mouvement.
+- **Historique** : liste paginée, du plus récent au plus ancien, filtrable par type, produit et période.
+- **Tableau de bord** : nombre de produits, produits à recommander, produits en rupture, 10 derniers mouvements.
+- **Gestion des comptes** : l'administrateur crée, modifie et supprime les comptes, et choisit leur rôle.
+- **Pages d'erreur** personnalisées (401, 403, 404, 419, 500) et messages de succès et d'erreur clairs.
+- **Interface adaptée au téléphone**, car le personnel peut saisir depuis un smartphone.
 
-## Learning Laravel
+## Droits par rôle
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Action                                | Employé | Gérant | Administrateur |
+| ------------------------------------- | :-----: | :----: | :------------: |
+| Consulter les produits                |   oui   |  oui   |      oui       |
+| Enregistrer une entrée ou une sortie  |   oui   |  oui   |      oui       |
+| Consulter l'historique                |   oui   |  oui   |      oui       |
+| Créer, modifier, supprimer un produit |   non   |  oui   |      oui       |
+| Gérer les catégories                  |   non   |  oui   |      oui       |
+| Consulter le tableau de bord          |   non   |  oui   |      oui       |
+| Gérer les comptes utilisateurs        |   non   |  non   |      oui       |
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Les droits sont contrôlés **côté serveur** (middleware de rôle et `authorize()` des requêtes). Masquer un lien dans le menu ne suffit pas à protéger une action.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Règles de gestion
 
-## Agentic Development
+1. Le stock d'un produit n'est jamais négatif (contrôlé par la validation, la transaction et une contrainte `CHECK` en base).
+2. Le stock ne change que par un mouvement.
+3. Un produit est à recommander quand son stock est inférieur ou égal à son seuil d'alerte.
+4. Une catégorie qui contient des produits ne peut pas être supprimée.
+5. Un produit ou un utilisateur ayant de l'historique ne peut pas être supprimé : l'historique ne disparaît jamais.
+6. Le nom d'une catégorie est unique.
+7. Les prix sont des entiers en FCFA, sans centimes.
+8. Une sortie ne peut pas dépasser le stock disponible.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Technologies
+
+- PHP 8.3 et Laravel 13
+- MySQL (administrée avec phpMyAdmin)
+- Vues Blade, HTML et CSS écrit à la main (sans framework CSS)
+- [Tom Select](https://tom-select.js.org/) pour la liste de produits, de catégories avec recherche (fichiers inclus dans `public/assets/vendor/`)
+- Composer pour les dépendances PHP
+
+## Prérequis
+
+- PHP 8.3 ou plus récent
+- Composer
+- MySQL 8.0.16 ou plus récent (ou MariaDB 10.2 ou plus récent). Les versions plus anciennes de MySQL ignorent silencieusement les contraintes `CHECK`.
+- Git
+
+Node.js n'est pas nécessaire pour lancer l'application.
+
+## Installation
 
 ```bash
-composer require laravel/boost --dev
+# 1. Récupérer le code
+git clone https://github.com/Dryggo/gestion-stock-maquis.git
+cd gestion-stock-maquis
 
-php artisan boost:install
+# 2. Installer les dépendances PHP
+composer install
+
+# 3. Créer le fichier d'environnement
+cp .env.example .env
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Sous Windows (invite de commandes), remplacer `cp` par `copy`.
 
-## Contributing
+4. Créer une base de données vide nommée `gestion_stock_maquis` (par exemple avec phpMyAdmin), puis renseigner l'accès dans `.env` :
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=gestion_stock_maquis
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Code of Conduct
+5. Générer la clé de l'application, créer les tables et les données de démonstration, puis lancer le serveur :
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+```
 
-## Security Vulnerabilities
+L'application est alors accessible sur <http://127.0.0.1:8000>.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Pour repartir d'une base propre à tout moment :
 
-## License
+```bash
+php artisan migrate:fresh --seed
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Comptes de démonstration
+
+Ces comptes sont créés par le seeder et sont **réservés au développement**. Ne jamais les conserver en production.
+
+| Rôle           | E-mail              | Mot de passe |
+| -------------- | ------------------- | ------------ |
+| Administrateur | admin@maquis.test   | password     |
+| Gérant         | gerant@maquis.test  | password     |
+| Employé        | employe@maquis.test | password     |
+
+## Structure du projet
+
+```
+app/
+├── Http/
+│   ├── Controllers/     ProduitController, CategorieController, MouvementController,
+│   │                    DashboardController, UserController, ConnexionController
+│   ├── Middleware/      contrôle du rôle
+│   └── Requests/        validation (ProduitRequest, MouvementRequest, ...)
+└── Models/              User, Categorie, Produit, Mouvement
+
+database/
+├── migrations/          tables, clés étrangères restreintes, contraintes CHECK
+└── seeders/             catégories, produits et comptes de démonstration
+
+resources/views/
+├── layouts/             gabarit principal (menu)
+├── partials/            éléments partagés (bouton flottant, en-tête)
+├── produits/  categories/  mouvements/  users/
+├── errors/              pages d'erreur
+└── dashboard.blade.php
+
+public/assets/css/
+├── base/                variables, reset, typographie
+├── layout/              page, menu
+├── composants/          boutons, formulaires, tableaux, badges, alertes, cartes, pagination, filtres
+└── pages/               styles propres à une seule page
+```
+
+Le CSS suit quatre couches, de la plus générale à la plus précise, avec des variables CSS pour les couleurs et les espacements, et une approche « mobile d'abord ».
+
+## Sécurité
+
+- Mots de passe hachés (cast `hashed`), jamais stockés en clair.
+- Protection CSRF sur tous les formulaires.
+- Validation de toutes les données par des classes `FormRequest`.
+- Transaction avec verrou de ligne (`lockForUpdate`) pour chaque mouvement, afin d'éviter deux sorties simultanées sur le même stock.
+- Contrôle des rôles côté serveur.
+- Le fichier `.env` n'est jamais versionné. En production, mettre `APP_DEBUG=false`.
+
+## Vérifier rapidement le fonctionnement
+
+1. Se connecter avec un mauvais mot de passe : un message d'erreur s'affiche.
+2. Connecté en employé, ouvrir `/categories` ou `/tableau-de-bord` : page 403.
+3. Enregistrer une sortie supérieure au stock : le message « Stock insuffisant » s'affiche et le stock ne change pas.
+4. Filtrer l'historique par type et par produit : seuls les mouvements correspondants s'affichent.
+5. Lancer `php artisan migrate:fresh --seed` : l'application est de nouveau opérationnelle avec les comptes de démonstration.
+
+## Auteur
+
+KOUAME KOUAKOU RODRIGUE (Dryggo) · Développeur d'Applications
