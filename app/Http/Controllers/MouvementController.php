@@ -7,10 +7,35 @@ use App\Models\Mouvement;
 use App\Models\Produit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Nette\Schema\ValidationException;
+use Illuminate\Validation\ValidationException;
+use Illuminate\Validation\Rule;
 
 class MouvementController extends Controller
 {
+
+    // methode pour afficher les historiques
+    public function index(Request $request)
+    {
+        // $request->validate([...]) : vérifie les paramètres de l'adresse.
+        $request->validate([
+            'type' => ['nullable', Rule::in(['entree', 'sortie'])],
+            'produit_id' => ['nullable', 'integer'],
+            'du' => ['nullable', 'date'],
+            'au' => ['nullable', 'date', 'after_or_equal:du'], //after_or_equal:du : la date de fin ne peut pas précéder la date de début.
+        ]);
+
+        $mouvements = Mouvement::with(['produit', 'user'])
+            ->when($request->filled('type'), fn($q) => $q->where('type', $request->type))
+            ->when($request->filled('produit_id'), fn($q) => $q->where('produit_id', $request->produit_id))
+            ->when($request->filled('du'), fn($q) => $q->whereDate('created_at', '>=', $request->du)) //whereDate('created_at', '>=', ...) : compare uniquement la date, sans l'heure.
+            ->when($request->filled('au'), fn($q) => $q->whereDate('created_at', '<=', $request->au))
+            ->latest()
+            ->paginate(1)
+            ->withQueryString();
+
+        $produits = Produit::orderBy('nom')->get(['id', 'nom']);
+        return view('mouvements.index', compact('mouvements', 'produits'));
+    }
     public function store(MouvementRequest $request)
     {
         DB::transaction(function () use ($request) {

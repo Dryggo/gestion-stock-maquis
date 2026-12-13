@@ -17,7 +17,7 @@ class CategorieController extends Controller
         if (! in_array(auth()->user()->role, ['gerant', 'admin'])) {
             abort(403);
         }
-        $categories = Categorie::orderBy('nom')->get();
+        $categories = Categorie::orderBy('nom')->paginate(10);
         return view('categories.index', compact('categories'));
     }
 

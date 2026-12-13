@@ -26,3 +26,34 @@
     background: var(--couleur-fond);
     color: var(--couleur-texte);
 }
+
+.champ .ts-control input {
+    width: auto;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.champ .ts-control input:focus-visible {
+    outline: none;
+}
+
+.ts-control,
+.ts-control input,
+.ts-dropdown {
+    font: inherit;
+}
+.champ .ts-dropdown .dropdown-input {
+    min-height: 0;
+    padding: 8px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--couleur-bordure);
+    border-radius: 0;
+}
+
+.champ .ts-dropdown .dropdown-input:focus-visible {
+    outline: none;
+    border-bottom-color: var(--couleur-accent);
+}

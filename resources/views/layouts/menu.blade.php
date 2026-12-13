@@ -43,14 +43,14 @@
                         class="{{ request()->routeIs('produits.*') ? 'actif' : '' }}">Produits</a>
                 </li>
 
-                {{-- <li>
-                <a href="{{ route('mouvements.create') }}"
-                    class="{{ request()->routeIs('mouvements.create') ? 'actif' : '' }}">Nouveau mouvement</a>
+                <li>
+                    <a href="{{ route('mouvements.create') }}"
+                        class="{{ request()->routeIs('mouvements.create') ? 'actif' : '' }}">Nouveau mouvement</a>
                 </li>
                 <li>
                     <a href="{{ route('mouvements.index') }}"
                         class="{{ request()->routeIs('mouvements.index') ? 'actif' : '' }}">Historique</a>
-                </li> --}}
+                </li>
 
                 @if (in_array(auth()->user()->role, ['gerant', 'admin']))
                     <li>

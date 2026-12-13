@@ -40,3 +40,9 @@
     display: flex;
     gap: var(--espace-1);
 }
+
+.titre-lien {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
