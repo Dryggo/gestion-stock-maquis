@@ -4,30 +4,32 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProduitController;
 use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\ConnexionController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MouvementController;
 
 Route::get('/', function () {
-    return view('accueil');
-})->name('accueil');
+    return in_array(auth()->user()->role, ['gerant', 'admin'])
+        ? redirect()->route('dashboard')
+        : redirect()->route('produits.index');
+})->middleware('auth')->name('accueil');
 
-Route::get('/connexion', [ConnexionController::class, 'afficher'])->name('login');
-Route::post('/connexion', [ConnexionController::class, 'connecter']);
+
+Route::middleware('guest')->group(function () {
+    Route::get('/connexion', [ConnexionController::class, 'afficher'])->name('login');
+    Route::post('/connexion', [ConnexionController::class, 'connecter']);
+});
 
 Route::middleware('auth')->group(function () {
-    // toute personne connectée pourra voir les produits mais pas supprimer
-    Route::resource('produits', ProduitController::class)->except(['destroy']);
-
-    // seul le gerant et l'admin pourront supprimer un produit
-    Route::delete('/produits/{produit}', [ProduitController::class, 'destroy'])->name('produits.destroy')->middleware('role:admin,gerant');
-
-    // seul l'admin et le gerant pourront voir les categories
+    // Réservé au gérant et à l'administrateur (déclaré AVANT les routes produits publiques)
     Route::middleware('role:admin,gerant')->group(function () {
-        // les routes pour les pages de catégories
-
+        Route::resource('produits', ProduitController::class)->except(['index', 'show']);
         Route::resource('categories', CategorieController::class)->parameters(['categories' => 'categorie']);
+        Route::get('/tableau-de-bord', DashboardController::class)->name('dashboard');
     });
 
-    Route::resource('mouvements', MouvementController::class)->only(['store', 'index', 'create']);
+    // Tout le personnel connecté
+    Route::resource('produits', ProduitController::class)->only(['index', 'show']);
+    Route::resource('mouvements', MouvementController::class)->only(['index', 'create', 'store']);
 
     Route::post('/deconnexion', [ConnexionController::class, 'deconnecter'])->name('deconnexion');
 });

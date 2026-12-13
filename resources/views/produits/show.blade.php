@@ -1,7 +1,9 @@
 @extends('layouts.menu')
 
 @section('contenu')
+    <a href="{{ route('produits.index') }}" class="btn btn-secondaire">← Retour</a>
     <section class="carte fiche-entete">
+
         <div class="fiche-icone" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                 stroke-linejoin="round">
@@ -27,24 +29,25 @@
                 <p>{{ $produit->description }}</p>
             @endif
 
-            {{-- @if (in_array(auth()->user()->role, ['gerant', 'admin'])) --}}
-            <div class="actions-rapides">
-                <a href="{{-- {{ route('produits.edit', $produit) }} --}}" class="btn btn-secondaire">Modifier</a>
-                <button type="button" class="btn btn-danger" popovertarget="suppr-{{ $produit->id }}">Supprimer</button>
-            </div>
+            @if (in_array(auth()->user()->role, ['gerant', 'admin']))
+                <div class="actions-rapides">
+                    <a href="{{ route('produits.edit', $produit) }}" class="btn btn-secondaire">Modifier</a>
+                    <button type="button" class="btn btn-danger"
+                        popovertarget="suppr-{{ $produit->id }}">Supprimer</button>
+                </div>
 
-            <div id="suppr-{{ $produit->id }}" class="confirmation" popover>
-                <h2 class="confirmation-titre">Supprimer ce produit ?</h2>
-                <p>« {{ $produit->nom }} » sera supprimé définitivement.</p>
-                <form action="{{-- {{ route('produits.destroy', $produit) }} --}}" method="POST" class="confirmation-actions">
-                    @csrf
-                    @method('DELETE')
-                    <button type="button" class="btn btn-secondaire" popovertarget="suppr-{{ $produit->id }}"
-                        popovertargetaction="hide">Annuler</button>
-                    <button type="submit" class="btn btn-danger">Supprimer</button>
-                </form>
-            </div>
-            {{-- @endif --}}
+                <div id="suppr-{{ $produit->id }}" class="confirmation" popover>
+                    <h2 class="confirmation-titre">Supprimer ce produit ?</h2>
+                    <p>« {{ $produit->nom }} » sera supprimé définitivement.</p>
+                    <form action="{{ route('produits.destroy', $produit) }}" method="POST" class="confirmation-actions">
+                        @csrf
+                        @method('DELETE')
+                        <button type="button" class="btn btn-secondaire" popovertarget="suppr-{{ $produit->id }}"
+                            popovertargetaction="hide">Annuler</button>
+                        <button type="submit" class="btn btn-danger">Supprimer</button>
+                    </form>
+                </div>
+            @endif
         </div>
     </section>
 

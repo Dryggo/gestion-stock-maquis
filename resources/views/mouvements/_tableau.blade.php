@@ -40,5 +40,6 @@
         </tbody>
     </table>
 </div>
-
-{{ $mouvements->links() }}
+@if (method_exists($mouvements, 'links'))
+    {{ $mouvements->links() }}
+@endif
