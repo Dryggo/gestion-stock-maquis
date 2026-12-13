@@ -2,7 +2,7 @@
 
 Application web de gestion de stock pour un maquis (restaurant-bar ivoirien). Elle remplace le cahier papier : chaque entrée et chaque sortie de marchandise est enregistrée, le stock de chaque produit est connu à tout moment, une alerte signale les produits à racheter, et l'historique complet des mouvements reste consultable.
 
-Projet réalisé dans le cadre de mon apprentissage personneldu mois 3, décembre 2026.
+Projet réalisé dans le cadre de mon apprentissage personnel du mois 3, décembre 2026.
 
 ![Tableau de bord](docs/capture-tableau-de-bord.png)
 
