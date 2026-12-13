@@ -18,3 +18,11 @@
 .alerte-info {
     border-left-color: var(--couleur-info);
 }
+
+.bandeau-demo {
+    padding: 8px var(--espace-2);
+    background: var(--couleur-alerte);
+    color: var(--couleur-texte);
+    font-size: 0.875rem;
+    text-align: center;
+}
